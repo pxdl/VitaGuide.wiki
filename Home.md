@@ -1,0 +1,87 @@
+Welcome to the VitaGuide wiki!
+
+# Installing Henkaku
+
+* Make sure your Vita is on firmware version 3.60.
+* Go to henkaku.me on your Vita.
+* A popup will appear, touch the "Ok" button and wait for the browser to close.
+
+_If the browser crashes, try deleting cookies, rebooting and rebuilding the database._
+
+If you've done everything correctly, there should now be a molecularShell bubble on your Vita menu. You can use it to access your files, install .vpk homebrew and host a FTP server on your Vita.
+
+# Dumping your game
+
+http://pastebin.com/pz9FbTet
+_I'll rewrite this pastebin guide as soon as I can._
+# Unpacking the files
+
+[Download these tools first.](https://u.pomf.is/pewhqk.zip)
+
+After you've got your decrypted game files, store them in a safe place. Try not to change the original files and make a copy of what you are modding to keep things organized and to avoid copying the game's files again. Keep the folder structure intact because we'll need that later to patch the game.
+
+Make 2 folders for your .cpk extraction, one for the English version and another for the Japanese version.
+
+Extract cpk_unpack.zip, open the Windows CMD on the extracted folder, and type:
+`cpk_unpack "Location of your data.cpk"`
+
+Example:
+`cpk_unpack C:\Users\User\Documents\PCSE00120\data\data.cpk`
+
+The program will extract the .cpk's contents in a folder inside its own directory.
+
+Do the same for the Japanese version.
+Store the extracted contents in a separate folder. In our case, we could use something like `extracted_us` and `extracted_jp`
+
+# Replacing the files
+
+Now, create a new folder. This folder will be the one where we will replace the sound files from the American version with the ones from the Japanese version of the game. We will be calling it `extracted_undub`
+
+Copy all the contents from the `extracted_us` folder to `extracted_undub`.
+Copy the `sound` folder from `extracted_jp` to `extracted_us` and merge/replace all the files.
+
+# Repacking
+
+Extract the CriPackedFileMaker.zip file included in the "tools" download provided before.
+
+Run CriPackedFileMaker.exe
+
+Change the base directory by clicking on the folder icon on the top, and sekect the `extracted_undub` folder.
+
+If all the files are there, you can click the "Build CPK file..." button.
+
+Leave everything just like the following picture:
+
+![Correct settings](https://u.pomf.is/rchrpx.png)
+
+Click "Start to Build"
+
+After it has finished packing the files, open CriPackedFileMaker.exe again.
+
+Click on the top right button that says "Open a CPK file" and select your newly packed data.cpk.
+
+Verify if it shows info similar to the following ones:
+
+![Info](https://u.pomf.is/fjixzx.png)
+
+If everything seems correct, we can now put the file back on the Vita.
+
+# Copying back
+
+To mod Vita games we can't just replace the files in `ux0:/app`, we need to put the modified files in `ux0:/patch`.
+
+Persona 4 GOLDEN uses a single .cpk file for all its contents besides the manual and videos, so we need to copy the entire data.cpk we just created to our Vita until another solution is found. This makes the game take up twice the original space, so make sure you have enough space left.
+
+_You can try zeroing the data.cpk found in the `app` folder as it will probably only look for the one in the `patch` folder, but I haven't tested that. If it works, you can save a lot of space._
+
+Make sure you have a `sce_sys` folder inside the [TITLEID] folder inside the patch folder or else the game won't boot. You can use the one from molecularShell located at `ux0:/app/MLCL00001`.
+
+It should look like this for Persona 4 GOLDEN: `ux0:/patch/PCSE00120/sce_sys`
+
+We put the new `data.cpk` created from the files of `extracted_undub` inside `ux0:/patch/PCSE00120/data`
+
+# Done
+
+The game should now boot and you can now play Persona 4 GOLDEN with Japanese voices.
+
+You can try experimenting with the .mp4 files from the dumped game. It's possible to sub them and convert them back. You just have to use the same encoding options and put the file in the same structure as the game folder inside `app`, but inside the `patch` folder.
