@@ -1,4 +1,5 @@
 Welcome to the VitaGuide wiki!
+This will show how to make an undubbed version of your own Persona 4 GOLDEN game.
 
 # Installing Henkaku
 
@@ -17,6 +18,8 @@ _I'll rewrite this pastebin guide as soon as I can._
 # Unpacking the files
 
 [Download these tools first.](https://u.pomf.is/pewhqk.zip)
+
+[Japanese dump.](http://s15.zetaboards.com/Amicitia/topic/8380268/1/)
 
 After you've got your decrypted game files, store them in a safe place. Try not to change the original files and make a copy of what you are modding to keep things organized and to avoid copying the game's files again. Keep the folder structure intact because we'll need that later to patch the game.
 
