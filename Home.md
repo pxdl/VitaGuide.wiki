@@ -4,7 +4,7 @@ This will show how to make an undubbed version of your own Persona 4 GOLDEN game
 # Installing Henkaku
 
 * Make sure your Vita is on firmware version 3.60.
-* Go to henkaku.me on your Vita.
+* Go to henkaku.xyz on your Vita.
 * A popup will appear, touch the "Ok" button and wait for the browser to close.
 
 _If the browser crashes, try deleting cookies, rebooting and rebuilding the database._
@@ -77,19 +77,27 @@ On the Vita, game updates are installed in `ux0:patch/[TITLEID]`, with `TITLEID`
 
 _If the game you want to decrypt uses update files, you'll have to delete them and dump the original game without the patches._
 
+### Dumping the game
 
+* Open the web browser on your Vita.
+* Type `ux0:app/[TITLEID]` on the address bar and press the Enter/Return key. **(Use gr0 instead of ux0 if you're dumping a physical game.)**. The Near app will open and inside it there will be your game's manual.
+* Press the PS button to return to the menu.
+* Launch the game you want to dump. molecularShell will open instead.
 
-**---Tutorial not yet finished---**
+You can now access `ux0:app/[TITLEID]`, where your decrypted game files will be present. Use any FTP client you like on your PC to dump the game files to a safe location.
+
+_You can also access the following locations:_
+* app0: (basically the same as `ux0:app/[TITLEID]`, but with mixed files from ux0:patch as well)
+* addcont0: (DLC Content)
+* savedata0: (decrypted save game, it should encrypt it automatically when you put it back)
 
 # Unpacking the files
 
 [Download these tools first.](https://u.pomf.is/pewhqk.zip)
 
-[Japanese dump.](http://s15.zetaboards.com/Amicitia/topic/8380268/1/)
-
 After you've got your decrypted game files, store them in a safe place. Try not to change the original files and make a copy of what you are modding to keep things organized and to avoid copying the game's files again. Keep the folder structure intact because we'll need that later to patch the game.
 
-Make 2 folders for your .cpk extraction, one for the English version and another for the Japanese version.
+Make 2 folders for your .cpk extraction, one for the English version and another for the Japanese version. You can a Japanese dump at the Amicitia forum. I won't link directly to it because that would be considered piracy.
 
 Extract cpk_unpack.zip, open the Windows CMD on the extracted folder, and type:
 `cpk_unpack "Location of your data.cpk"`
@@ -146,6 +154,8 @@ _You can try zeroing the data.cpk found in the `app` folder as it will probably 
 Make sure you have a `sce_sys` folder inside the [TITLEID] folder inside the patch folder or else the game won't boot. You can use the one from molecularShell located at `ux0:/app/MLCL00001`.
 
 It should look like this for Persona 4 GOLDEN: `ux0:/patch/PCSE00120/sce_sys`
+
+_Don't forget to delete the other molecularShell files from the `ux0:/patch/[TITLEID]` directory and to restore the original `app.db` backup we made earlier. We should also reboot after restoring `app.db` and copy the file back with the game closed. Don't put any `sce_pfs` directory in `ux0:patch/[TITLEID]`. Remember that you can use the `sce_sys` folder from molecularShell._
 
 We put the new `data.cpk` created from the files of `extracted_undub` inside `ux0:/patch/PCSE00120/data`
 
