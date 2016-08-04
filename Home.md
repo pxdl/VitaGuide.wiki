@@ -32,6 +32,8 @@ Recommended settings for Filezilla:
 * Go to `ur0:/shell/db` and copy the `app.db` file to your computer.
 
 **Make sure to make a backup copy of this file.**
+>Tip:
+>If you lose this file and want to "fix" your app.db, you can just turn on your Vita while holding the R button and select "Rebuild Database".
 
 ### Modifying app.db
 
