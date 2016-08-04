@@ -77,7 +77,11 @@ On the Vita, game updates are installed in `ux0:patch/[TITLEID]`, with `TITLEID`
 
 * Copy the contents of `ux0:app/MLCL00001` to your computer. These are the molecularShell's files.
 
-* Now copy the contents of `MLCL00001` to `ux0:patch/[TITLEID]`, where `[TITLEID]` is the game you want to decrypt. In our case, the files should be put in `ux0:patch/PCSE00120`
+* Now copy the contents of `MLCL00001` to `ux0:patch/[TITLEID]`, where `[TITLEID]` is the game you want to decrypt. In our case, the files should be put in:
+
+`ux0:patch/PCSE00120` for the **American** version.
+
+`ux0:patch/PCSB00245` for the **European** version.
 
 _If the game you want to decrypt uses update files, you'll have to delete them and dump the original game without the patches._
 
@@ -115,13 +119,16 @@ Example:
 The program will extract the .cpk's contents in a folder inside its own directory.
 
 Do the same for the Japanese version.
-Store the extracted contents in a separate folder. In our case, we could use something like `extracted_us` and `extracted_jp`
+
+Store the extracted contents in a separate folder. In our case, we could use something like `extracted_us` and `extracted_jp`.
+
+>If you're working with an European version of the game, use `extracted_eu` to clear up some confusion.
 
 # Replacing the files
 
-Now, create a new folder. This folder will be the one where we will replace the sound files from the American version with the ones from the Japanese version of the game. We will be calling it `extracted_undub`
+Now, create a new folder. This folder will be the one where we will replace the sound files from the American/European version with the ones from the Japanese version of the game. We will be calling it `extracted_undub`
 
-* Copy all the contents from the `extracted_us` folder to `extracted_undub`. That will be our "base" game.
+* Copy all the contents from the `extracted_us` (or `extracted_eu`) folder to `extracted_undub`. That will be our "base" game.
 * Copy the `sound` folder from `extracted_jp` to `extracted_undub` and merge/replace all the files.
 * Copy the `model\pack` folder from `extracted_jp` to `extracted_undub\model` and merge/replace all the files. This will fix some battle voices still being in English.
 
@@ -166,7 +173,7 @@ This method repackages the files _compressed_, taking almost half the space the 
 
 * Copy `cpkmakec.exe` and `CpkMaker.DLL` to the `extracted_undub` folder.
 
-* [Download this .csv file.](https://u.pomf.is/wbotyk.csv)  Rename it to `data.csv` put it inside the `extracted_undub` folder.
+* [Download this .csv file.](https://u.pomf.is/wbotyk.csv) for the **American** version. Rename it to `data.csv` put it inside the `extracted_undub` folder.
 
 * Hold CTRL+SHIFT and right click on an empty space inside the folder. Click "Open Command Window Here". Or just `cd` into the `extracted_undub` folder using CMD.
 
@@ -192,13 +199,19 @@ Persona 4 GOLDEN uses a single .cpk file for all its contents besides the manual
 
 _You can try zeroing the data.cpk found in the `app` folder as it will probably only look for the one in the `patch` folder, but I haven't tested that. If it works, you can save a lot of space._
 
-Make sure you have a `sce_sys` folder inside the [TITLEID] folder inside the patch folder or else the game won't boot. You can use the one from molecularShell located at `ux0:/app/MLCL00001`.
+**Make sure** you have a `sce_sys` folder inside the [TITLEID] folder inside the patch folder or else the game won't boot. You can use the one from molecularShell located at `ux0:/app/MLCL00001`.
 
-It should look like this for Persona 4 GOLDEN: `ux0:/patch/PCSE00120/sce_sys`
+It should look like this for Persona 4 GOLDEN:
+
+`ux0:/patch/PCSE00120/sce_sys` for the **American** version.
+
+`ux0:patch/PCSB00245/sce_sys` for the **European** version.
+
+>We put the **modified** files in `ux0` regardless if we're using a physical or digital game.
 
 _Don't forget to delete the other molecularShell files from the `ux0:/patch/[TITLEID]` directory and to restore the original `app.db` backup we made earlier. We should also reboot after restoring `app.db` and copy the file back with the game closed. Don't put any `sce_pfs` directory in `ux0:patch/[TITLEID]`. Remember that you can use the `sce_sys` folder from molecularShell._
 
-We put the new `data.cpk` created from the files of `extracted_undub` inside `ux0:/patch/PCSE00120/data`
+We put the new `data.cpk` created from the files of `extracted_undub` inside `ux0:/patch/[TITLEID]/data`
 
 # Done
 
@@ -212,13 +225,20 @@ Easier steps with a Xdelta patch. You select your `data.cpk`, the patch, click "
 
 You now have the undubbed `data.cpk` with just a few clicks.
 
+### American version
 **NEW 2.0 Patch (753,6 MiB) (Compressed, battle voices fixed)**
 Magnet link: magnet:?xt=urn:btih:0f5b5b174fe91f59552ccfdc645b5f74c72665cc&dn=Persona%204%20GOLDEN%20Undub%20Patch%202.0
+
+_The final patched file should have the following md5 hash:_ `59a8b4c32ddfdb238f546120b6c494c3`
 
 **(OUTDATED: Missing voice battles)**
 Magnet link: magnet:?xt=urn:btih:95cfc0d9d3cd3b0e29ec19c3792351820c6798ad&dn=P4G%20Undub%20Patch
 
 _This patch file was not tested, but it should work._
+
+### European version
+
+_Soon_
 
 # Credits
 
