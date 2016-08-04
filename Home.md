@@ -89,6 +89,14 @@ The game should now boot and you can now play Persona 4 GOLDEN with Japanese voi
 
 You can try experimenting with the .mp4 files from the dumped game. It's possible to sub them and convert them back. You just have to use the same encoding options and put the file in the same structure as the game folder inside `app`, but inside the `patch` folder.
 
+# Patch File
+
+Easier steps with a Xdelta patch. You select your `data.cpk`, the patch, click "patch", and it's done. You now have the undubbed `data.cpk`. The patch is kinda big, but still smaller than uploading the entire `data.cpk` file.
+
+Magnet link: magnet:?xt=urn:btih:95cfc0d9d3cd3b0e29ec19c3792351820c6798ad&dn=P4G%20Undub%20Patch
+
+_This patch file was not tested, but it should work._
+
 # Credits
 
 Thanks to
