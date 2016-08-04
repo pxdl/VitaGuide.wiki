@@ -85,6 +85,9 @@ _If the game you want to decrypt uses update files, you'll have to delete them a
 
 * Open the web browser on your Vita.
 * Type `ux0:app/[TITLEID]` on the address bar and press the Enter/Return key. **(Use `gro0` instead of `ux0` if you're dumping a physical game.)**. The Near app will open and inside it there will be your game's manual.
+
+>Tip: If the Near app doesn't open, make sure you've edited your `app.db` file correctly and that you've typed the correct address in the web browser. You can also try opening it normally before doing so with the web browser.
+
 * Press the PS button to return to the menu.
 * Launch the game you want to dump. molecularShell will open instead.
 
