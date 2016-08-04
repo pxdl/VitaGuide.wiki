@@ -91,7 +91,7 @@ _If the game you want to decrypt uses update files, you'll have to delete them a
 * Press the PS button to return to the menu.
 * Launch the game you want to dump. molecularShell will open instead.
 
-You can now access `ux0:app/[TITLEID]`, where your decrypted game files will be present. Use any FTP client you like on your PC to dump the game files to a safe location.
+You can now access `ux0:app/[TITLEID]`, where your decrypted game files will be present. Use any FTP client you like on your PC to dump the game files to a safe location. **(Again, make sure to use `gro0` instead of `ux0` if you're dumping a physical game.)**
 
 _You can also access the following locations:_
 * app0: (basically the same as `ux0:app/[TITLEID]`, but with mixed files from ux0:patch as well)
