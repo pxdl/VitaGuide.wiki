@@ -211,7 +211,8 @@ _This patch file was not tested, but it should work._
 
 # Credits
 
-Thanks to
+Thanks to:
 * @regularpanties (for providing the japanese rip).
 * Mr. Gas and Major Tom for the dumping/mod process.
 * The Henkaku devs for providing a new way to run homebrew.
+* @RyanShrinefox (for the tips on compression and battle voices).
