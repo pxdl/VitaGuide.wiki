@@ -29,6 +29,8 @@ Recommended settings for Filezilla:
 
 Go to `ur0:/shell/db` and copy the `app.db` file to your computer.
 
+**Make sure to make a backup copy of this file.**
+
 ### Modifying app.db
 
 In SqliteBrowser, open the app.db you just copied.
@@ -50,6 +52,18 @@ Now we look at the `val` column  to find the one that ends in `eboot.bin`.
 Double click the path we just found and change it to `vs0:app/NPXS10027/eboot.bin`.
 
 ![](https://u.pomf.is/bbbgmo.png)
+
+Now open your FTP client on your PC and browse the `ur0:/shell/db` directory.
+
+Delete the existing app.db on your Vita, and copy the one you just modified back to your console.
+
+Reboot your Vita.
+
+**Remember that you have to reinstall Henkaku every time you reboot your console.**
+
+### Modifying eboot.bin
+
+**---Tutorial not yet finished---**
 
 # Unpacking the files
 
