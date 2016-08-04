@@ -31,6 +31,8 @@ Recommended settings for Filezilla:
 
 * Go to `ur0:/shell/db` and copy the `app.db` file to your computer.
 
+>FTP clients like FileZilla uses the `ur0:/folder/` notation. When working with files using the Vita itself, use the `ux0:folder/` notation.
+
 **Make sure to make a backup copy of this file.**
 >Tip:
 >If you lose this file and want to "fix" your app.db, you can just turn on your Vita while holding the R button and select "Rebuild Database".
@@ -83,14 +85,14 @@ On the Vita, game updates are installed in `ux0:patch/[TITLEID]`, with `TITLEID`
 
 `ux0:patch/PCSB00245` for the **European** version.
 
-_If the game you want to decrypt uses update files, you'll have to delete them and dump the original game without the patches._
+>If the game you want to decrypt uses update files, you'll have to delete them before putting molecularShell's files in `ux0:patch/[TITLEID]` and dump the original game without the patches.
 
 ### Dumping the game
 
 * Open the web browser on your Vita.
 * Type `ux0:app/[TITLEID]` on the address bar and press the Enter/Return key. **(Use `gro0` instead of `ux0` if you're dumping a physical game.)**. The Near app will open and inside it there will be your game's manual.
 
->Tip: If the Near app doesn't open, make sure you've edited your `app.db` file correctly and that you've typed the correct address in the web browser. You can also try opening it normally before doing so with the web browser.
+>Tip: If the Near app doesn't open, make sure you've edited your `app.db` file correctly and that you've typed the correct address in the web browser. You must only edit either `ux0` or `gro0` in the app.db, not both at the same time. You can also try opening it normally before doing so with the web browser.
 
 * Press the PS button to return to the menu.
 * Launch the game you want to dump. molecularShell will open instead.
@@ -173,7 +175,7 @@ This method repackages the files _compressed_, taking almost half the space the 
 
 * Copy `cpkmakec.exe` and `CpkMaker.DLL` to the `extracted_undub` folder.
 
-* [Download this .csv file.](https://u.pomf.is/wbotyk.csv) for the **American** version. Rename it to `data.csv` put it inside the `extracted_undub` folder.
+* [Download this .csv file.](https://u.pomf.is/wbotyk.csv). Rename it to `data.csv` put it inside the `extracted_undub` folder.
 
 * Hold CTRL+SHIFT and right click on an empty space inside the folder. Click "Open Command Window Here". Or just `cd` into the `extracted_undub` folder using CMD.
 
