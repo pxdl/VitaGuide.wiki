@@ -201,11 +201,15 @@ You can try experimenting with the .mp4 files from the dumped game. It's possibl
 
 # Patch File
 
-Easier steps with a Xdelta patch. You select your `data.cpk`, the patch, click "patch", and it's done. You now have the undubbed `data.cpk`. The patch is kinda big, but still smaller than uploading the entire `data.cpk` file.
+Easier steps with a Xdelta patch. You select your `data.cpk`, the patch, click "patch", and it's done. MD5 hash included in README.txt.
 
-_New patch soon_
+You now have the undubbed `data.cpk` with just a few clicks.
 
-(OUTDATED: Missing voice battles)Magnet link: magnet:?xt=urn:btih:95cfc0d9d3cd3b0e29ec19c3792351820c6798ad&dn=P4G%20Undub%20Patch
+**NEW 2.0 Patch (753,6 MiB) (Compressed, battle voices fixed)**
+Magnet link: magnet:?xt=urn:btih:0f5b5b174fe91f59552ccfdc645b5f74c72665cc&dn=Persona%204%20GOLDEN%20Undub%20Patch%202.0
+
+**(OUTDATED: Missing voice battles)**
+Magnet link: magnet:?xt=urn:btih:95cfc0d9d3cd3b0e29ec19c3792351820c6798ad&dn=P4G%20Undub%20Patch
 
 _This patch file was not tested, but it should work._
 
