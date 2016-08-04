@@ -88,3 +88,10 @@ We put the new `data.cpk` created from the files of `extracted_undub` inside `ux
 The game should now boot and you can now play Persona 4 GOLDEN with Japanese voices.
 
 You can try experimenting with the .mp4 files from the dumped game. It's possible to sub them and convert them back. You just have to use the same encoding options and put the file in the same structure as the game folder inside `app`, but inside the `patch` folder.
+
+# Credits
+
+Thanks to
+* @regularpanties (for providing the japanese rip).
+* Mr. Gas and Major Tom for the dumping/mod process.
+* The Henkaku devs for providing a new way to run homebrew.
