@@ -223,7 +223,7 @@ You can try experimenting with the .mp4 files from the dumped game. It's possibl
 
 # Patch File
 
-Easier steps with a Xdelta patch. You select your `data.cpk`, the patch, click "patch", and it's done. MD5 hash included in README.txt.
+Easier steps with a Xdelta patch. You select your `data.cpk`, the patch, open xdeltaUI, go to "Apply patch", select the correct files and it's done. MD5 hash included in README.txt.
 
 You now have the undubbed `data.cpk` with just a few clicks.
 
@@ -231,7 +231,7 @@ You now have the undubbed `data.cpk` with just a few clicks.
 **NEW 2.0 Patch (753,6 MiB) (Compressed, battle voices fixed)**
 Magnet link: magnet:?xt=urn:btih:0f5b5b174fe91f59552ccfdc645b5f74c72665cc&dn=Persona%204%20GOLDEN%20Undub%20Patch%202.0
 
-_The final patched file should have the following md5 hash:_ `59a8b4c32ddfdb238f546120b6c494c3`
+_The final **American** patched data.cpk file should have the following md5 hash:_ `59a8b4c32ddfdb238f546120b6c494c3`
 
 **(OUTDATED: Missing voice battles)**
 Magnet link: magnet:?xt=urn:btih:95cfc0d9d3cd3b0e29ec19c3792351820c6798ad&dn=P4G%20Undub%20Patch
@@ -240,7 +240,15 @@ _This patch file was not tested, but it should work._
 
 ### European version
 
-_Soon_
+You can convert the American patch to the European patch easily by using another patch.
+
+[Download this .xdelta file.](https://u.pomf.is/svjqmn.xdelta)
+
+Patch the American Version patch previously mentioned (.xdelta file) with this patch.
+
+It will generate a new .xdelta file. This will be the patch for your European data.cpk file.
+
+_The final **European** patched data.cpk file should have the following md5 hash:_ `d889e16b842e69ec2b7cd5a19f3e3fc0`
 
 # Credits
 
