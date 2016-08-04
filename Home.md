@@ -1,5 +1,7 @@
-Welcome to the VitaGuide wiki!
-This will show how to make an undubbed version of your own Persona 4 GOLDEN game.
+## Welcome to the VitaGuide wiki!
+This page will guide you on how you to make an undubbed version of your own **Persona 4 GOLDEN** game.
+
+_The steps in this guide were written so that you can also learn how to mod other games._
 
 # Installing Henkaku
 
