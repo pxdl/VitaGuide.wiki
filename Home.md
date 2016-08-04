@@ -18,50 +18,66 @@ To do this, we trick the system into opening the game's manual and replacing the
 
 ### Dumping app.db
 
-Open molecularShell and press Select to start the FTP server. Make sure your Wi-Fi is turned on.
+* Open molecularShell and press Select to start the FTP server. Make sure your Wi-Fi is turned on.
 
-Open your favorite FTP client on your computer and connect to your Vita.
+* Open your favorite FTP client on your computer and connect to your Vita.
 
 Recommended settings for Filezilla:
 
 ![File -> Site Manager](https://u.pomf.is/nixgbz.png)
 ![Edit -> Settings -> Filetypes](https://u.pomf.is/jeqvlp.png)
 
-Go to `ur0:/shell/db` and copy the `app.db` file to your computer.
+* Go to `ur0:/shell/db` and copy the `app.db` file to your computer.
 
 **Make sure to make a backup copy of this file.**
 
 ### Modifying app.db
 
-In SqliteBrowser, open the app.db you just copied.
+* In SqliteBrowser, open the app.db you just copied.
 
-Click on the "Browse Data" tab, click the dropdown menu and select `tbl_uri`.
+* Click on the "Browse Data" tab, click the dropdown menu and select `tbl_uri`.
 
-Click on "New record" on the top right.
+* Click on "New record" on the top right.
 
-Note the new blank space below the existing entries. On `titleId`, type `NPXS10000`. On flag, type `1`. On `scheme`, type `ux0`.
+Note the new blank space below the existing entries.
+
+* On `titleId`, type `NPXS10000`.
+
+* On flag, type `1`.
+
+* On `scheme`, type `ux0` if you're dumping a digital game, `gro0` if you're dumping a physical game.
 
 ![](https://u.pomf.is/xanwzf.png)
 
-Click on the dropdown menu and select `tbl_appinfo`.
+* Click on the dropdown menu and select `tbl_appinfo`.
 
-Find all `titleId` corresponding to `NPXS10000` by typing its name on the filter text box.
+* Find all `titleId` corresponding to `NPXS10000` by typing its name on the filter text box.
 
-Now we look at the `val` column  to find the one that ends in `eboot.bin`.
+* Now we look at the `val` column  to find the one that ends in `eboot.bin`.
 
-Double click the path we just found and change it to `vs0:app/NPXS10027/eboot.bin`.
+* Double click the path we just found and change it to `vs0:app/NPXS10027/eboot.bin`.
 
 ![](https://u.pomf.is/bbbgmo.png)
 
-Now open your FTP client on your PC and browse the `ur0:/shell/db` directory.
+* Now open your FTP client on your PC and browse the `ur0:/shell/db` directory.
 
-Delete the existing app.db on your Vita, and copy the one you just modified back to your console.
+* Delete the existing app.db on your Vita, and copy the one you just modified back to your console.
 
-Reboot your Vita.
+* Reboot your Vita.
 
 **Remember that you have to reinstall Henkaku every time you reboot your console.**
 
 ### Modifying eboot.bin
+
+On the Vita, game updates are installed in `ux0:patch/[TITLEID]`, with `TITLEID` being the ID of the game you want to dump. They have the very same structure as `ux0:app/[TITLEID]`. That means that the Vita will prioritize the files that are installed in `ux0:patch/[TITLEID]` because it thinks it's an update file for that game. With this behavior in mind, we can modify the `eboot.bin` of the game with the molecularShell one so that we can dump the game's files over FTP, simply by putting molecularShell's files in `ux0:patch/[TITLEID]`.
+
+* Copy the contents of `ux0:app/MLCL00001` to your computer. These are the molecularShell's files.
+
+* Now copy the contents of `MLCL00001` to `ux0:patch/[TITLEID]`, where `[TITLEID]` is the game you want to decrypt. In our case, the files should be put in `ux0:patch/PCSE00120`
+
+_If the game you want to decrypt uses update files, you'll have to delete them and dump the original game without the patches._
+
+
 
 **---Tutorial not yet finished---**
 
