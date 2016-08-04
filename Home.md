@@ -1,5 +1,3 @@
-_Left to add: How to undub a few remaining battle voices_
-
 Welcome to the VitaGuide wiki!
 This will show how to make an undubbed version of your own Persona 4 GOLDEN game.
 
