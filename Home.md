@@ -13,8 +13,44 @@ If you've done everything correctly, there should now be a molecularShell bubble
 
 # Dumping your game
 
-http://pastebin.com/pz9FbTet
-_I'll rewrite this pastebin guide as soon as I can._
+For this, we need to get the game's files while they are decrypted by the Vita.
+To do this, we trick the system into opening the game's manual and replacing the game's eboot.bin with molecularShell's one.
+
+### Dumping app.db
+
+Open molecularShell and press Select to start the FTP server. Make sure your Wi-Fi is turned on.
+
+Open your favorite FTP client on your computer and connect to your Vita.
+
+Recommended settings for Filezilla:
+
+![File -> Site Manager](https://u.pomf.is/nixgbz.png)
+![Edit -> Settings -> Filetypes](https://u.pomf.is/jeqvlp.png)
+
+Go to `ur0:/shell/db` and copy the `app.db` file to your computer.
+
+### Modifying app.db
+
+In SqliteBrowser, open the app.db you just copied.
+
+Click on the "Browse Data" tab, click the dropdown menu and select `tbl_uri`.
+
+Click on "New record" on the top right.
+
+Note the new blank space below the existing entries. On `titleId`, type `NPXS10000`. On flag, type `1`. On `scheme`, type `ux0`.
+
+![](https://u.pomf.is/xanwzf.png)
+
+Click on the dropdown menu and select `tbl_appinfo`.
+
+Find all `titleId` corresponding to `NPXS10000` by typing its name on the filter text box.
+
+Now we look at the `val` column  to find the one that ends in `eboot.bin`.
+
+Double click the path we just found and change it to `vs0:app/NPXS10027/eboot.bin`.
+
+![](https://u.pomf.is/bbbgmo.png)
+
 # Unpacking the files
 
 [Download these tools first.](https://u.pomf.is/pewhqk.zip)
