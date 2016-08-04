@@ -116,34 +116,68 @@ Store the extracted contents in a separate folder. In our case, we could use som
 
 Now, create a new folder. This folder will be the one where we will replace the sound files from the American version with the ones from the Japanese version of the game. We will be calling it `extracted_undub`
 
-Copy all the contents from the `extracted_us` folder to `extracted_undub`.
-Copy the `sound` folder from `extracted_jp` to `extracted_us` and merge/replace all the files.
+* Copy all the contents from the `extracted_us` folder to `extracted_undub`. That will be our "base" game.
+* Copy the `sound` folder from `extracted_jp` to `extracted_undub` and merge/replace all the files.
+* Copy the `model\pack` folder from `extracted_jp` to `extracted_undub\model` and merge/replace all the files. This will fix some battle voices still being in English.
 
 # Repacking
 
-Extract the CriPackedFileMaker.zip file included in the "tools" download provided before.
+### Uncompressed method
 
-Run CriPackedFileMaker.exe
+This method repackages the files _uncompressed_, taking almost 3gb of space. I decided to keep it because it uses a GUI and is more user friendly.
 
-Change the base directory by clicking on the folder icon on the top, and sekect the `extracted_undub` folder.
+For the _compressed_ method, go to the next section.
 
-If all the files are there, you can click the "Build CPK file..." button.
 
-Leave everything just like the following picture:
+* Extract the CriPackedFileMaker.zip file included in the "tools" download provided before.
+
+* Run CriPackedFileMaker.exe
+
+* Change the base directory by clicking on the folder icon on the top, and sekect the `extracted_undub` folder.
+
+* If all the files are there, you can click the "Build CPK file..." button.
+
+* Leave everything just like the following picture:
 
 ![Correct settings](https://u.pomf.is/rchrpx.png)
 
-Click "Start to Build"
+* Click "Start to Build"
 
-After it has finished packing the files, open CriPackedFileMaker.exe again.
+* After it has finished packing the files, open CriPackedFileMaker.exe again.
 
-Click on the top right button that says "Open a CPK file" and select your newly packed data.cpk.
+* Click on the top right button that says "Open a CPK file" and select your newly packed data.cpk.
 
-Verify if it shows info similar to the following ones:
+* Verify if it shows info similar to the following ones:
 
 ![Info](https://u.pomf.is/fjixzx.png)
 
-If everything seems correct, we can now put the file back on the Vita.
+* If everything seems correct, we can now put the file back on the Vita.
+
+### Compressed method
+
+This method repackages the files _compressed_, taking almost half the space the file from the uncompressed method takes.
+
+* Extract the CriPackedFileMaker.zip file included in the "tools" download provided before.
+
+* Copy `cpkmakec.exe` and `CpkMaker.DLL` to the `extracted_undub` folder.
+
+* [Download this .csv file.](https://u.pomf.is/wbotyk.csv)  Rename it to `data.csv` put it inside the `extracted_undub` folder.
+
+* Hold CTRL+SHIFT and right click on an empty space inside the folder. Click "Open Command Window Here". Or just `cd` into the `extracted_undub` folder using CMD.
+
+* Type the following into CMD. The program will now repack all your files into a `data.cpk` file inside the `extracted_undub` folder:
+
+`cpkmakec data.csv data.cpk -align=2048 -mode=FILENAME -code=UTF-8`
+
+* After it has finished packing the files, open `CriPackedFileMaker.exe`.
+
+* Click on the top right button that says "Open a CPK file" and select your newly packed `data.cpk`.
+
+* Verify if it shows info similar to the following ones:
+
+![Info](https://u.pomf.is/jqadyd.png)
+
+* If everything seems correct, we can now put the file back on the Vita.
 
 # Copying back
 
@@ -171,7 +205,9 @@ You can try experimenting with the .mp4 files from the dumped game. It's possibl
 
 Easier steps with a Xdelta patch. You select your `data.cpk`, the patch, click "patch", and it's done. You now have the undubbed `data.cpk`. The patch is kinda big, but still smaller than uploading the entire `data.cpk` file.
 
-Magnet link: magnet:?xt=urn:btih:95cfc0d9d3cd3b0e29ec19c3792351820c6798ad&dn=P4G%20Undub%20Patch
+_New patch soon_
+
+(OUTDATED: Missing voice battles)Magnet link: magnet:?xt=urn:btih:95cfc0d9d3cd3b0e29ec19c3792351820c6798ad&dn=P4G%20Undub%20Patch
 
 _This patch file was not tested, but it should work._
 
