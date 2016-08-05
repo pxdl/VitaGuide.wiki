@@ -233,11 +233,13 @@ Easier steps with a Xdelta patch. You select your `data.cpk`, the patch, open xd
 
 You now have the undubbed `data.cpk` with just a few clicks.
 
+>Your own hand-made `data.cpk` will _probably_ have a different md5 checksum than the following ones because the `.cpk` holds data about how it was built, and any variation on that would change the hash.
+
 ### American version
 **NEW 2.0 Patch (753,6 MiB) (Compressed, battle voices fixed)**
 Magnet link: magnet:?xt=urn:btih:0f5b5b174fe91f59552ccfdc645b5f74c72665cc&dn=Persona%204%20GOLDEN%20Undub%20Patch%202.0
 
-_The final **American** patched data.cpk file should have the following md5 hash:_ `59a8b4c32ddfdb238f546120b6c494c3`
+_The final **American** patched data.cpk file should have the following md5 checksum:_ `59a8b4c32ddfdb238f546120b6c494c3`
 
 **(OUTDATED: Missing voice battles)**
 Magnet link: magnet:?xt=urn:btih:95cfc0d9d3cd3b0e29ec19c3792351820c6798ad&dn=P4G%20Undub%20Patch
@@ -254,7 +256,7 @@ Patch the American Version patch previously mentioned (.xdelta file) with this p
 
 It will generate a new .xdelta file. This will be the patch for your European data.cpk file.
 
-_The final **European** patched data.cpk file should have the following md5 hash:_ `d889e16b842e69ec2b7cd5a19f3e3fc0`
+_The final **European** patched data.cpk file should have the following md5 checksum:_ `d889e16b842e69ec2b7cd5a19f3e3fc0`
 
 # Help
 
