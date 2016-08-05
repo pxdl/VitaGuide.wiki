@@ -41,6 +41,8 @@ Recommended settings for Filezilla:
 
 ### Modifying app.db
 
+>If you're using a PS TV, use NPXS10072 instead of NPXS10000 in the following steps.
+
 * In SqliteBrowser, open the app.db you just copied.
 
 * Click on the "Browse Data" tab, click the dropdown menu and select `tbl_uri`.
@@ -64,6 +66,8 @@ Note the new blank space below the existing entries.
 * Now we look at the `val` column  to find the one that ends in `eboot.bin`.
 
 * Double click the path we just found and change it to `vs0:app/NPXS10027/eboot.bin`.
+
+>If you're using a PS TV, use NPXS10072 instead of NPXS10027
 
 ![](https://u.pomf.is/bbbgmo.png)
 
@@ -92,9 +96,9 @@ On the Vita, game updates are installed in `ux0:patch/[TITLEID]`, with `TITLEID`
 ### Dumping the game
 
 * Open the web browser on your Vita.
-* Type `ux0:app/[TITLEID]` on the address bar and press the Enter/Return key. **(Use `gro0` instead of `ux0` if you're dumping a physical game.)**. The Near app will open and inside it there will be your game's manual.
+* Type `ux0:app/[TITLEID]` on the address bar and press the Enter/Return key. **(Use `gro0` instead of `ux0` if you're dumping a physical game.)**. The Near app will open and inside it there will be your game's manual. If you've followed the steps for the PS TV, the Mail app will open.
 
->Tip: If the Near app doesn't open, make sure you've edited your `app.db` file correctly and that you've typed the correct address in the web browser. You must only edit either `ux0` or `gro0` in the app.db, not both at the same time. You can also try opening it normally before doing so with the web browser.
+>Tip: If the Near/Mail app doesn't open, make sure you've edited your `app.db` file correctly and that you've typed the correct address in the web browser. You must only edit either `ux0` or `gro0` in the app.db, not both at the same time. You can also try opening it normally before doing so with the web browser.
 
 * Press the PS button to return to the menu.
 * Launch the game you want to dump. molecularShell will open instead.
