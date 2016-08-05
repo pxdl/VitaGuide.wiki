@@ -67,8 +67,6 @@ Note the new blank space below the existing entries.
 
 * Double click the path we just found and change it to `vs0:app/NPXS10027/eboot.bin`.
 
->If you're using a PS TV, use NPXS10072 instead of NPXS10027
-
 ![](https://u.pomf.is/bbbgmo.png)
 
 * Now open your FTP client on your PC and browse the `ur0:/shell/db` directory.
