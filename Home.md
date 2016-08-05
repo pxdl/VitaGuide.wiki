@@ -233,7 +233,7 @@ Easier steps with a Xdelta patch. You select your `data.cpk`, the patch, open xd
 
 You now have the undubbed `data.cpk` with just a few clicks.
 
->Your own hand-made `data.cpk` will _probably_ have a different md5 checksum than the following ones because the `.cpk` holds data about how it was built, and any variation on that would change the hash. If you use the .xdelta patch, it **must** have the following hashes.
+>Your own repacked `data.cpk` will _probably_ have a different md5 checksum than the patched one because the `.cpk` holds data about how it was built, and any variation on that would change the hash. If you use the .xdelta patch, check the md5 hashes on this section.
 
 ### American version
 **NEW 2.0 Patch (753,6 MiB) (Compressed, battle voices fixed)**
