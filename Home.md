@@ -252,6 +252,10 @@ It will generate a new .xdelta file. This will be the patch for your European da
 
 _The final **European** patched data.cpk file should have the following md5 hash:_ `d889e16b842e69ec2b7cd5a19f3e3fc0`
 
+# Help
+
+If you have any questions, feel free to send me a tweet **@Some1CP**.
+
 # Credits
 
 Thanks to:
