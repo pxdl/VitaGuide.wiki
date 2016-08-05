@@ -203,7 +203,9 @@ Persona 4 GOLDEN uses a single .cpk file for all its contents besides the manual
 
 _You can try zeroing the data.cpk found in the `app` folder as it will probably only look for the one in the `patch` folder, but I haven't tested that. If it works, you can save a lot of space._
 
-**Make sure** you have a `sce_sys` folder inside the [TITLEID] folder inside the patch folder or else the game won't boot. You can use the one from molecularShell located at `ux0:/app/MLCL00001`.
+>**Make sure** you have a `param.sfo` file inside the `sce_sys` folder at `ux0:patch/[TITLEID]/sce_sys` or else the game won't boot. You can use the one from molecularShell located at `ux0:/app/MLCL00001`if you're modding the digital version.
+
+>If you're modding the **physical** version of the game, we can't use molecularShell's `param.sfo`, you have to get the `param.sfo` file from your **decrypted** game dump we did before. Open the file in a Hex editor or a `param.sfo` editor and **increase the version number** of your game, like 1.01. After doing this, put the edited `param.sfo` file in `ux0:patch/[TITLEID]/sce_sys`.
 
 It should look like this for Persona 4 GOLDEN:
 
@@ -213,7 +215,7 @@ It should look like this for Persona 4 GOLDEN:
 
 >We put the **modified** files in `ux0` regardless if we're using a physical or digital game.
 
-_Don't forget to delete the other molecularShell files from the `ux0:/patch/[TITLEID]` directory and to restore the original `app.db` backup we made earlier. We should also reboot after restoring `app.db` and copy the file back with the game closed. Don't put any `sce_pfs` directory in `ux0:patch/[TITLEID]`. Remember that you can use the `sce_sys` folder from molecularShell._
+_Don't forget to delete the other molecularShell files from the `ux0:/patch/[TITLEID]` directory and to restore the original `app.db` backup we made earlier. We should also reboot after restoring `app.db` and copy the file back with the game closed. Don't put any `sce_pfs` directory in `ux0:patch/[TITLEID]`. Remember that you can use the `sce_sys` folder from molecularShell if you're modding the digital version.
 
 We put the new `data.cpk` created from the files of `extracted_undub` inside `ux0:/patch/[TITLEID]/data`
 
