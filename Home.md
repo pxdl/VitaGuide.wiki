@@ -1,5 +1,5 @@
 ## Welcome to the VitaGuide wiki!
-This page will guide you on how you to make an undubbed version of your own **Persona 4 GOLDEN** game.
+This page will guide you on how you to make an undubbed version of your own **Persona 4 GOLDEN** game. This guide covers both the **physical** and **digital** versions of the game.
 
 The cutscene undub **is being worked on**.
 
