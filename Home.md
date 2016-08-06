@@ -211,10 +211,6 @@ If you're modding the **physical** version of the game, we can't use molecularSh
 
 Open the `param.sfo` file using [this program](https://sites.google.com/site/theleecherman/sfoeditor) and change the `APP_VER` parameter of your game file and put something higher, like 1.01.
 
-Also make sure to **remove** the `SAVEDATA_MAX_SIZE` parameter, like the following picture:
-
-![](https://u.pomf.is/hniodx.png)
-
 After doing this, put the edited `param.sfo` file in `ux0:patch/[TITLEID]/sce_sys`.
 
 `ux0:/patch/PCSE00120/sce_sys` for the **American** version of Persona 4 GOLDEN.
