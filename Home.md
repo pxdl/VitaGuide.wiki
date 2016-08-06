@@ -1,7 +1,7 @@
 ## Welcome to the VitaGuide wiki!
 This page will guide you on how you to make an undubbed version of your own **Persona 4 GOLDEN** game. This guide covers both the **physical** and **digital** versions of the game.
 
-The cutscene undub **is being worked on**.
+The cutscene undub is **complete**.
 
 _The steps in this guide were written so that you can also learn how to mod other games._
 
@@ -233,6 +233,18 @@ The game should now boot and you can now play Persona 4 GOLDEN with Japanese voi
 
 You can try experimenting with the .mp4 files from the dumped game. It's possible to sub them and convert them back. You just have to use the same encoding options and put the file in the same structure as the game folder inside `app`, but inside the `patch` folder.
 
+# Cutscenes
+
+The Persona 4 GOLDEN cutscenes aren't stored inside the `data.cpk` file, so it's easier for us to modify them. You just have to put your properly encoded video files inside `ux0:patch\[TITLEID]\data\movie` and rename them accordingly.
+
+If you also want the cutscenes to be in Japanese, you can download the subbed videos using the following link:
+
+### Subbed Japanese Cutscenes
+
+Magnet link: magnet:?xt=urn:btih:a8fed57850eec56940566454f63ca524180cdfb3&dn=Persona%204%20GOLDEN%20Cutscene%20Undub
+
+I have also included some files used in the subbing process inside the `Misc` folder.
+
 # Patch File
 
 Easier steps with a Xdelta patch. You select your `data.cpk`, the patch, open xdeltaUI, go to "Apply patch", select the correct files and it's done. MD5 hash included in README.txt.
@@ -246,11 +258,6 @@ You now have the undubbed `data.cpk` with just a few clicks.
 Magnet link: magnet:?xt=urn:btih:0f5b5b174fe91f59552ccfdc645b5f74c72665cc&dn=Persona%204%20GOLDEN%20Undub%20Patch%202.0
 
 _The final **American** patched data.cpk file should have the following md5 checksum:_ `59a8b4c32ddfdb238f546120b6c494c3`
-
-**(OUTDATED: Missing voice battles)**
-Magnet link: magnet:?xt=urn:btih:95cfc0d9d3cd3b0e29ec19c3792351820c6798ad&dn=P4G%20Undub%20Patch
-
-_This patch file was not tested, but it should work._
 
 ### European version
 
