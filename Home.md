@@ -59,7 +59,39 @@ _For any game, you can also access the following locations with the `Open Decryp
 * `ux0:addcont:[TITLEID]/` - (DLC Content)
 * `ux0:user/00/savedata/[TITLEID]` - (Save)
 
-# Unpacking the files
+If you want to manually extract, modify and repack the game files, you can skip to the ["Manual Methos"](https://github.com/s1cp/VitaGuide/wiki/Home/_edit#manual-method) section.
+
+# Patch Method
+
+This method is way simpler and makes use of an Xdelta patch. You just need to get your `data.cpk`, the patch, then open xdeltaUI, go to "Apply patch", select the correct files and it's done. MD5 hash included in README.txt.
+
+You now have the undubbed `data.cpk` with just a few clicks.
+
+>Your own repacked `data.cpk` will _probably_ have a different md5 checksum than the patched one because the `.cpk` holds data about how it was built, and any variation on that would change the hash. If you use the .xdelta patch, check the md5 hashes on this section.
+
+### American version
+**Latest 2.0 Patch (753,6 MiB) (Compressed, battle voices fixed)**
+Magnet link: magnet:?xt=urn:btih:0f5b5b174fe91f59552ccfdc645b5f74c72665cc&dn=Persona%204%20GOLDEN%20Undub%20Patch%202.0
+
+_The final **American** patched data.cpk file should have the following md5 checksum:_ `59a8b4c32ddfdb238f546120b6c494c3`
+
+### European version
+
+You can convert the American patch to the European patch easily by using another patch.
+
+[Download this .xdelta file.](https://u.pomf.is/svjqmn.xdelta)
+
+Patch the American Version patch previously mentioned (.xdelta file) with this patch.
+
+It will generate a new .xdelta file. This will be the patch for your European data.cpk file.
+
+_The final **European** patched data.cpk file should have the following md5 checksum:_ `d889e16b842e69ec2b7cd5a19f3e3fc0`
+
+After patching your `data.cpk` file, skip to the ["Copying Back"](https://github.com/s1cp/VitaGuide/wiki/Home/_edit#copying-back) section.
+
+# Manual method
+
+## Unpacking the files
 
 [Download these tools first.](https://u.pomf.is/pewhqk.zip)
 
@@ -81,7 +113,7 @@ Store the extracted contents in a separate folder. In our case, we could use som
 
 >If you're working with an European version of the game, use `extracted_eu` to clear up some confusion.
 
-# Replacing the files
+## Replacing the files
 
 Now, create a new folder. This folder will be the one where we will replace the sound files from the American/European version with the ones from the Japanese version of the game. We will be calling it `extracted_undub`
 
@@ -89,7 +121,7 @@ Now, create a new folder. This folder will be the one where we will replace the 
 * Copy the `sound` folder from `extracted_jp` to `extracted_undub` and merge/replace all the files.
 * Copy the `model\pack` folder from `extracted_jp` to `extracted_undub\model` and merge/replace all the files. This will fix some battle voices still being in English.
 
-# Repacking
+## Repacking the files
 
 ### Uncompressed method
 
@@ -187,32 +219,6 @@ I have also included some files used in the subbing process inside the `Misc` fo
 The game should now boot and you can now play Persona 4 GOLDEN with Japanese voices.
 
 You can try experimenting with the .mp4 files from the dumped game. It's possible to sub them and convert them back. You just have to use the same encoding options and put the file in the same structure as the game folder inside `app`, but inside the `patch` folder.
-
-# Patch File
-
-This method is way simpler and makes use of an Xdelta patch. You just need to get your `data.cpk`, the patch, then open xdeltaUI, go to "Apply patch", select the correct files and it's done. MD5 hash included in README.txt.
-
-You now have the undubbed `data.cpk` with just a few clicks.
-
->Your own repacked `data.cpk` will _probably_ have a different md5 checksum than the patched one because the `.cpk` holds data about how it was built, and any variation on that would change the hash. If you use the .xdelta patch, check the md5 hashes on this section.
-
-### American version
-**Latest 2.0 Patch (753,6 MiB) (Compressed, battle voices fixed)**
-Magnet link: magnet:?xt=urn:btih:0f5b5b174fe91f59552ccfdc645b5f74c72665cc&dn=Persona%204%20GOLDEN%20Undub%20Patch%202.0
-
-_The final **American** patched data.cpk file should have the following md5 checksum:_ `59a8b4c32ddfdb238f546120b6c494c3`
-
-### European version
-
-You can convert the American patch to the European patch easily by using another patch.
-
-[Download this .xdelta file.](https://u.pomf.is/svjqmn.xdelta)
-
-Patch the American Version patch previously mentioned (.xdelta file) with this patch.
-
-It will generate a new .xdelta file. This will be the patch for your European data.cpk file.
-
-_The final **European** patched data.cpk file should have the following md5 checksum:_ `d889e16b842e69ec2b7cd5a19f3e3fc0`
 
 # Help
 
