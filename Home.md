@@ -1,6 +1,8 @@
 ## Welcome to the VitaGuide wiki!
 This page will guide you on how you to make an undubbed version of your own **Persona 4 GOLDEN** game. This guide covers both the **physical** and **digital** versions of the game.
 
+**The links to the tools used for unpacking and repacking are down and are going to be updated soon. In the meantime, you can use the xdelta patch method.**
+
 The cutscene undub is **complete**.
 
 _The steps in this guide were written so that you can also learn how to mod other games._
@@ -15,12 +17,11 @@ _If the browser crashes, try deleting cookies, rebooting and rebuilding the data
 
 If you've done everything correctly, there should now be a molecularShell bubble on your Vita menu. You can use it to access your files, install .vpk homebrew and host a FTP server on your Vita.
 
-# Dumping your game
+# Installing VitaShell
 
-For this, we need to get the game's files while they are decrypted by the Vita.
-To do this, we trick the system into opening the game's manual and replacing the game's eboot.bin with molecularShell's one.
+* [Download the latest VitaShell (.vpk file)](https://github.com/TheOfficialFloW/VitaShell/releases/latest)
 
-### Dumping app.db
+* Open your PS Vita settings, go to "Henkaku Settings", and check "Enable Unsafe Homebrew"
 
 * Open molecularShell and press Select to start the FTP server. Make sure your Wi-Fi is turned on.
 
@@ -28,85 +29,35 @@ To do this, we trick the system into opening the game's manual and replacing the
 
 Recommended settings for Filezilla:
 
-![File -> Site Manager](https://u.pomf.is/nixgbz.png)
-![Edit -> Settings -> Filetypes](https://u.pomf.is/jeqvlp.png)
+![File -> Site Manager](https://i.imgur.com/lOwhLtM.png)
+![Edit -> Settings -> Filetypes](https://i.imgur.com/066Ow9N.png)
 
-* Go to `ur0:/shell/db` and copy the `app.db` file to your computer.
+* Copy `VitaShell.vpk` to `ux0:`
 
->FTP clients like FileZilla uses the `ur0:/folder/` notation. When working with files using the Vita itself, use the `ux0:folder/` notation.
+* Press `Circle` to close the FTP connection.
 
-**Make sure to make a backup copy of this file.**
->Tip:
->If you lose this file and want to "fix" your app.db, you can just turn on your Vita while holding the R button and select "Rebuild Database".
+* Go to `ux0:`, press `X` on `VitaShell.vpk` and press `X` again to install it.
 
-### Modifying app.db
+You can now use VitaShell instead of molecularShell.
 
->If you're using a PS TV, use NPXS10072 instead of NPXS10000 in the following steps.
+# Dumping your game
 
-* In SqliteBrowser, open the app.db you just copied.
+> `PCSE00120` is the TITLEID for the **American** version of Persona 4 GOLDEN.
 
-* Click on the "Browse Data" tab, click the dropdown menu and select `tbl_uri`.
+> `PCSB00245` is the TITLEID for the **European** version of Persona 4 GOLDEN.
 
-* Click on "New record" on the top right.
+For this, we need to get the game's files while they are decrypted by the Vita.
+To do this, we use VitaShell's PFS Decryption features.
 
-Note the new blank space below the existing entries.
+* Open VitaShell on your Vita.
+* Go to `ux0:app/` and highlight the game's TITLEID folder using the directional keys. **(Use `gro0` instead of `ux0` if you're dumping a physical game.)**. Press `Triangle`, go to `More` and then `Open Decrypted`.
 
-* On `titleId`, type `NPXS10000`.
+You can now use FTP to access `ux0:app/[TITLEID]`, where your decrypted game files will be present. Use any FTP client you like on your PC to dump the game files to a safe location. **(Again, make sure to use `gro0` instead of `ux0` if you're dumping a physical game.)**
 
-* On flag, type `1`.
-
-* On `scheme`, type `ux0` if you're dumping a digital game, `gro0` if you're dumping a physical game.
-
-![](https://u.pomf.is/xanwzf.png)
-
-* Click on the dropdown menu and select `tbl_appinfo`.
-
-* Find all `titleId` corresponding to `NPXS10000` by typing its name on the filter text box.
-
-* Now we look at the `val` column  to find the one that ends in `eboot.bin`.
-
-* Double click the path we just found and change it to `vs0:app/NPXS10027/eboot.bin`.
-
-![](https://u.pomf.is/bbbgmo.png)
-
-* Now open your FTP client on your PC and browse the `ur0:/shell/db` directory.
-
-* Delete the existing app.db on your Vita, and copy the one you just modified back to your console.
-
-* Reboot your Vita.
-
-**Remember that you have to reinstall Henkaku every time you reboot your console.**
-
-### Modifying eboot.bin
-
-On the Vita, game updates are installed in `ux0:patch/[TITLEID]`, with `TITLEID` being the ID of the game you want to dump. They have the very same structure as `ux0:app/[TITLEID]`. That means that the Vita will prioritize the files that are installed in `ux0:patch/[TITLEID]` because it thinks it's an update file for that game. With this behavior in mind, we can modify the `eboot.bin` of the game with the molecularShell one so that we can dump the game's files over FTP, simply by putting molecularShell's files in `ux0:patch/[TITLEID]`.
-
-* Copy the contents of `ux0:app/MLCL00001` to your computer. These are the molecularShell's files.
-
-* Now copy the contents of `MLCL00001` to `ux0:patch/[TITLEID]`, where `[TITLEID]` is the game you want to decrypt. In our case, the files should be put in:
-
-`ux0:patch/PCSE00120` for the **American** version.
-
-`ux0:patch/PCSB00245` for the **European** version.
-
->If the game you want to decrypt uses update files, you'll have to delete them before putting molecularShell's files in `ux0:patch/[TITLEID]` and dump the original game without the patches.
-
-### Dumping the game
-
-* Open the web browser on your Vita.
-* Type `ux0:app/[TITLEID]` on the address bar and press the Enter/Return key. **(Use `gro0` instead of `ux0` if you're dumping a physical game.)**. The Near app will open and inside it there will be your game's manual. If you've followed the steps for the PS TV, the Mail app will open.
-
->Tip: If the Near/Mail app doesn't open, make sure you've edited your `app.db` file correctly and that you've typed the correct address in the web browser. You must only edit either `ux0` or `gro0` in the app.db, not both at the same time. You can also try opening it normally before doing so with the web browser.
-
-* Press the PS button to return to the menu.
-* Launch the game you want to dump. molecularShell will open instead.
-
-You can now access `ux0:app/[TITLEID]`, where your decrypted game files will be present. Use any FTP client you like on your PC to dump the game files to a safe location. **(Again, make sure to use `gro0` instead of `ux0` if you're dumping a physical game.)**
-
-_You can also access the following locations:_
-* app0: (basically the same as `ux0:app/[TITLEID]`, but with mixed files from ux0:patch as well)
-* addcont0: (DLC Content)
-* savedata0: (decrypted save game, it should encrypt it automatically when you put it back)
+_For any game, you can also access the following locations with the `Open Decrypted` functionality:_
+* `ux0:patch/[TITLEID]` - (Game Update)
+* `ux0:addcont:[TITLEID]/` - (DLC Content)
+* `ux0:user/00/savedata/[TITLEID]` - (Save)
 
 # Unpacking the files
 
@@ -114,9 +65,9 @@ _You can also access the following locations:_
 
 After you've got your decrypted game files, store them in a safe place. Try not to change the original files and make a copy of what you are modding to keep things organized and to avoid copying the game's files again. Keep the folder structure intact because we'll need that later to patch the game.
 
-Make 2 folders for your .cpk extraction, one for the English version and another for the Japanese version. You can a Japanese dump at the Amicitia forum. I won't link directly to it because that would be considered piracy.
+Make 2 folders for your .cpk extraction, one for the English version and another for the Japanese version. You can find a Japanese dump at the Amicitia forum.
 
-Extract cpk_unpack.zip, open the Windows CMD on the extracted folder, and type:
+Extract `cpk_unpack.zip`, open the Windows CMD on the extracted folder, and type:
 `cpk_unpack "Location of your data.cpk"`
 
 Example:
@@ -199,13 +150,11 @@ This method repackages the files _compressed_, taking almost half the space the 
 
 # Copying back
 
-To mod Vita games we can't just replace the files in `ux0:/app`, we need to put the modified files in `ux0:/patch`.
+To mod Vita games we can't just replace the files in `ux0:app/[TITLEID]`, we need to put the modified files in `ux0:/patch`.
 
-Persona 4 GOLDEN uses a single .cpk file for all its contents besides the manual and videos, so we need to copy the entire data.cpk we just created to our Vita until another solution is found. This makes the game take up twice the original space, so make sure you have enough space left.
+Persona 4 GOLDEN uses a single .cpk file for all its contents besides the manual and videos, so we need to copy the entire data.cpk we just created to our Vita. This makes the game take up twice the original space, but we have a workaround. We can just use an empty file named `data.cpk` to replace the one located in `ux0:app/[TITLEID]`. It will only look for the one in the `patch` folder.
 
-_You can try zeroing the data.cpk found in the `app` folder as it will probably only look for the one in the `patch` folder, but I haven't tested that. If it works, you can save a lot of space._
-
-**Make sure** you have a `param.sfo` file inside the `sce_sys` folder at `ux0:patch/[TITLEID]/sce_sys` or else the game won't boot. You can use the one from molecularShell located at `ux0:/app/MLCL00001`if you're modding the digital version.
+**Make sure** you have a `param.sfo` file inside the `sce_sys` folder at `ux0:patch/[TITLEID]/sce_sys` or else the game won't boot. You can use the one from molecularShell located at `ux0:app/MLCL00001`if you're modding the digital version.
 
 If you're modding the **physical** version of the game, we can't use molecularShell's `param.sfo`, you have to get the `param.sfo` file from your **decrypted** game dump we did before.
 
@@ -217,17 +166,9 @@ After doing this, put the edited `param.sfo` file in `ux0:patch/[TITLEID]/sce_sy
 
 `ux0:/patch/PCSB00245/sce_sys` for the **European** version of Persona 4 GOLDEN.
 
->We put the **modified** files in `ux0` regardless if we're using a physical or digital game.
-
-Don't forget to delete the other molecularShell files from the `ux0:/patch/[TITLEID]` directory and to restore the original `app.db` backup we made earlier. We should also reboot after restoring `app.db` and copy the file back with the game closed. Don't put any `sce_pfs` directory in `ux0:patch/[TITLEID]`. Remember that you can use the `sce_sys` folder from molecularShell if you're modding the digital version.
+>We put the **modified** files in `ux0:patch/[TITLEID]` regardless if we're using a physical or digital game.
 
 And last but not least, put the new `data.cpk` created from the files of `extracted_undub` inside `ux0:/patch/[TITLEID]/data`
-
-# Done
-
-The game should now boot and you can now play Persona 4 GOLDEN with Japanese voices.
-
-You can try experimenting with the .mp4 files from the dumped game. It's possible to sub them and convert them back. You just have to use the same encoding options and put the file in the same structure as the game folder inside `app`, but inside the `patch` folder.
 
 # Cutscenes
 
@@ -241,16 +182,22 @@ Magnet link: magnet:?xt=urn:btih:a8fed57850eec56940566454f63ca524180cdfb3&dn=Per
 
 I have also included some files used in the subbing process inside the `Misc` folder.
 
+# Done
+
+The game should now boot and you can now play Persona 4 GOLDEN with Japanese voices.
+
+You can try experimenting with the .mp4 files from the dumped game. It's possible to sub them and convert them back. You just have to use the same encoding options and put the file in the same structure as the game folder inside `app`, but inside the `patch` folder.
+
 # Patch File
 
-Easier steps with a Xdelta patch. You select your `data.cpk`, the patch, open xdeltaUI, go to "Apply patch", select the correct files and it's done. MD5 hash included in README.txt.
+This method is way simpler and makes use of an Xdelta patch. You just need to get your `data.cpk`, the patch, then open xdeltaUI, go to "Apply patch", select the correct files and it's done. MD5 hash included in README.txt.
 
 You now have the undubbed `data.cpk` with just a few clicks.
 
 >Your own repacked `data.cpk` will _probably_ have a different md5 checksum than the patched one because the `.cpk` holds data about how it was built, and any variation on that would change the hash. If you use the .xdelta patch, check the md5 hashes on this section.
 
 ### American version
-**NEW 2.0 Patch (753,6 MiB) (Compressed, battle voices fixed)**
+**Latest 2.0 Patch (753,6 MiB) (Compressed, battle voices fixed)**
 Magnet link: magnet:?xt=urn:btih:0f5b5b174fe91f59552ccfdc645b5f74c72665cc&dn=Persona%204%20GOLDEN%20Undub%20Patch%202.0
 
 _The final **American** patched data.cpk file should have the following md5 checksum:_ `59a8b4c32ddfdb238f546120b6c494c3`
@@ -274,7 +221,8 @@ If you have any questions, feel free to send me a tweet **@Some1CP**.
 # Credits
 
 Thanks to:
-* @regularpanties (for providing the japanese rip).
-* Mr. Gas and Major Tom for the dumping/mod process.
-* The Henkaku devs for providing a new way to run homebrew.
-* @RyanShrinefox (for the tips on compression and battle voices).
+* The Henkaku devs (@Yifanlu and others) for creating Henkaku and giving birth to the Vita homebrew scene.
+* theflow0 for creating VitaShell and many other useful tools.
+* @RyanShrinefox (for the tools used for data.cpk extraction, tips on compression and battle voices).
+* @regularpanties (for providing the Japanese rip).
+* Mr. Gas and Major Tom for the old PFS decryption process.
