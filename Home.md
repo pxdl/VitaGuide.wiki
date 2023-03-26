@@ -222,7 +222,7 @@ You can try experimenting with the .mp4 files from the dumped game. It's possibl
 
 # Help
 
-If you have any questions, feel free to send me a tweet **@Some1CP**.
+If you have any questions, feel free to create a new issue on GitHub.
 
 # Credits
 
